@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "todo-ui-1",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/todo-tutorial/.claude/worktrees/lucid-mendel-535960", "run", "dev", "--", "-p", "3101"],
+      "port": 3101
+    },
+    {
+      "name": "todo-ui-2",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/todo-tutorial/.claude/worktrees/zen-bouman-9c0e3f", "run", "dev", "--", "-p", "3102"],
+      "port": 3102
+    },
+    {
+      "name": "todo-ui-3",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/todo-tutorial/.claude/worktrees/hungry-bohr-60912d", "run", "dev", "--", "-p", "3103"],
+      "port": 3103
+    }
+  ]
+}

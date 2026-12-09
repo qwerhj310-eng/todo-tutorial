@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, useSyncExternalStore } from "react"
-import { Trash2Icon } from "lucide-react"
+import { ClipboardListIcon, Trash2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -28,6 +28,9 @@ export function TodoApp() {
   const [filter, setFilter] = useState<Filter>("all")
 
   const completedCount = todos.filter((todo) => todo.completed).length
+
+  const progress =
+    todos.length === 0 ? 0 : Math.round((completedCount / todos.length) * 100)
 
   const visibleTodos = todos.filter((todo) =>
     filter === "all"
@@ -57,12 +60,28 @@ export function TodoApp() {
   )
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-xs text-muted-foreground">
-        {canSave
-          ? "할 일은 이 브라우저에 저장됩니다"
-          : "이 브라우저에서는 할 일이 저장되지 않습니다"}
-      </p>
+    <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 text-card-foreground shadow-sm">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-baseline justify-between text-xs text-muted-foreground">
+          <span>
+            전체 {todos.length}개 · 남은 일 {todos.length - completedCount}개
+          </span>
+          <span>{progress}%</span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label="진행률"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          className="h-1.5 overflow-hidden rounded-full bg-muted"
+        >
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
       <Input
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
@@ -81,13 +100,16 @@ export function TodoApp() {
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
-          {todos.length === 0
-            ? "할 일이 없습니다"
-            : "해당하는 할 일이 없습니다"}
-        </p>
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed py-8 text-muted-foreground">
+          <ClipboardListIcon className="size-6" aria-hidden />
+          <p className="text-sm">
+            {todos.length === 0
+              ? "할 일이 없습니다"
+              : "해당하는 할 일이 없습니다"}
+          </p>
+        </div>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-2">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
@@ -100,7 +122,7 @@ export function TodoApp() {
         </ul>
       )}
       {completedCount > 0 && (
-        <div className="flex justify-end">
+        <div className="flex justify-end border-t pt-3">
           <Button
             variant="ghost"
             size="sm"
@@ -111,6 +133,11 @@ export function TodoApp() {
           </Button>
         </div>
       )}
+      <p className="text-center text-xs text-muted-foreground">
+        {canSave
+          ? "할 일은 이 브라우저에 저장됩니다"
+          : "이 브라우저에서는 할 일이 저장되지 않습니다"}
+      </p>
     </div>
   )
 }
@@ -157,7 +184,7 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-muted/50">
+    <li className="group flex min-h-12 items-center gap-3 rounded-xl border bg-background px-3 transition-colors hover:border-primary/40 hover:bg-muted/50">
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
@@ -177,7 +204,7 @@ function TodoItem({
         <span
           onDoubleClick={startEdit}
           className={cn(
-            "flex-1 cursor-text py-2 text-sm break-all select-none",
+            "flex-1 cursor-text py-2 text-sm break-all transition-colors select-none",
             todo.completed && "text-muted-foreground line-through"
           )}
         >
